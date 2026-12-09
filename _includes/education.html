@@ -1,0 +1,15 @@
+<ol class="edu-timeline">
+  {% for e in site.data.education %}
+  <li class="edu-entry{% if e.end == 'Present' %} edu-entry--current{% endif %}">
+    <div class="edu-entry__head">
+      <h2 class="edu-entry__degree">{{ e.degree }} in {{ e.field }}<span class="edu-entry__school">, {{ e.school }}</span></h2>
+      <span class="edu-entry__dates"><time datetime="{{ e.start_iso }}">{{ e.start }}</time> – {% if e.end == 'Present' %}<span class="edu-entry__present">Present</span>{% else %}<time datetime="{{ e.end_iso }}">{{ e.end }}</time>{% endif %}</span>
+    </div>
+    {% if e.details %}
+    <p class="edu-entry__details">
+      {% for d in e.details %}<span class="edu-entry__detail"><span class="edu-entry__label">{{ d.label }}:</span> {{ d.value }}</span>{% endfor %}
+    </p>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ol>

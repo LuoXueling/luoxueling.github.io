@@ -1,0 +1,19 @@
+# Spotlight section (About page, above Publications). Rendered by _includes/spotlight.html.
+#   video/poster: site paths; stats: short value + label pairs; links: buttons
+- title: MechFoundry
+  tagline: An AI agent that turns a few words into a solved engineering analysis.
+  description: >-
+    Given a prompt like “simulate a park bench”, the agent generates the shape, segments it into parts,
+    poses supports and loads, assigns materials, solves the nonlinear structural response on a
+    differentiable GPU solver, and then optimizes the design for the loads it carries, with no human in the loop.
+  video: /mechfoundry/static/video/demo.mp4
+  poster: /mechfoundry/static/img/demo_poster.jpg
+  video_label: "MechFoundry demo: from the prompt “simulate a park bench” to a solved and optimized design"
+  stats:
+    - { value: "50", label: everyday and engineering objects }
+    - { value: "6.5 min", label: per object on average }
+    - { value: "US$1.3", label: per object on average }
+  links:
+    - { label: Project page, url: "/mechfoundry/" }
+    - { label: arXiv, url: "https://arxiv.org/abs/2611.14571" }
+    - { label: Code, url: "https://github.com/LuoXueling/MechFoundry" }

@@ -1,0 +1,26 @@
+{% include base_path %}
+{% for s in site.data.spotlight %}
+<div class="spotlight">
+  <div class="spotlight__media">
+    <video autoplay muted loop playsinline controls preload="metadata"
+      poster="{{ base_path }}{{ s.poster }}" aria-label="{{ s.video_label | default: s.title }}">
+      <source src="{{ base_path }}{{ s.video }}" type="video/mp4">
+    </video>
+  </div>
+  <div class="spotlight__body">
+    <h2 class="spotlight__title">{{ s.title }}</h2>
+    {% if s.tagline %}<p class="spotlight__tagline">{{ s.tagline }}</p>{% endif %}
+    {% if s.description %}<p class="spotlight__desc">{{ s.description }}</p>{% endif %}
+    {% if s.stats %}
+    <dl class="spotlight__stats">
+      {% for st in s.stats %}<div><dt>{{ st.value }}</dt><dd>{{ st.label }}</dd></div>{% endfor %}
+    </dl>
+    {% endif %}
+    {% if s.links %}
+    <ul class="pub__links">
+      {% for l in s.links %}<li><a href="{% if l.url contains '://' %}{{ l.url }}{% else %}{{ base_path }}{{ l.url }}{% endif %}">{{ l.label }}<span class="visually-hidden">: {{ s.title }}</span></a></li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</div>
+{% endfor %}

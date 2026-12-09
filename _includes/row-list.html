@@ -1,0 +1,12 @@
+{% comment %} Usage: {% include row-list.html items=site.data.honors %} {% endcomment %}
+<ul class="row-list">
+  {% for i in include.items %}
+  <li class="row-list__item">
+    <div class="row-list__head">
+      <span class="row-list__text"><span class="row-list__title">{{ i.title }}</span>{% if i.detail %}<span class="row-list__detail"> · {{ i.detail }}</span>{% endif %}</span>
+      {% if i.date %}<span class="row-list__date">{{ i.date }}</span>{% endif %}
+    </div>
+    {% if i.note %}<p class="row-list__note">{{ i.note }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,14 @@
+# Presentations (talks and posters at conferences), newest first. Rendered by _includes/row-list.html.
+#   detail: short muted text after the name; note: optional second line (e.g. talk)
+- title: AI-Empowered Simulations & CAE Applications (AESCAPE)
+  detail: Dallas, USA
+  date: Sept. 2026
+  note: "Oral: Connecting generative 3D shape synthesis, GPU-based differentiable FEA, and design optimization"
+- title: The 28th International Conference on Composite Structures
+  detail: Yichuan, China
+  date: Sept. 2025
+  note: "Oral: Physics-informed ensemble learning for robustly extrapolating and revealing fatigue life of composites"
+- title: China Computational Mechanics Conference
+  detail: Dalian, China
+  date: Aug. 2023
+  note: "Poster: Data-driven-based fracture phase field method"

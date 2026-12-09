@@ -1,0 +1,177 @@
+/* ==========================================================================
+   RESEARCH (About page): coming soon, preprints, journal articles
+   ========================================================================== */
+
+$pub-muted: mix(#000, $gray, 20%); // ~5.6:1 on white (WCAG AA)
+$pub-thumb-w: 168px;
+$pub-thumb-w-sm: 96px;
+
+/* ---- Publication list ---- */
+
+.page__content .pub-list {
+  margin: 0.5em 0 1.75em;
+  padding: 0;
+  list-style: none;
+}
+
+.page__content .pub {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25em;
+  margin: 0;
+  padding: 1em 0;
+  border-top: 1px solid $border-color;
+
+  &:first-child {
+    border-top: 0;
+    padding-top: 0.25em;
+  }
+}
+
+.pub__thumb {
+  flex: 0 0 $pub-thumb-w-sm;
+
+  @include breakpoint($small) {
+    flex-basis: $pub-thumb-w;
+  }
+
+  img,
+  .pub__thumb-placeholder {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 4px;
+    border: 1px solid $border-color;
+  }
+
+  img {
+    object-fit: contain;
+    background: #fff;
+  }
+}
+
+.pub__thumb-placeholder {
+  background: $lighter-gray;
+}
+
+.pub__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.page__content h2.pub__title {
+  margin: 0 0 0.3em;
+  padding-bottom: 0;
+  border-bottom: 0;
+  font-size: $type-size-5;
+  font-weight: 600;
+  line-height: 1.35;
+  color: $darker-gray;
+}
+
+.page__content p.pub__authors,
+.page__content p.pub__venue {
+  margin: 0 0 0.25em;
+  font-size: $type-size-6;
+  line-height: 1.5;
+}
+
+.page__content p.pub__authors {
+  color: $text-color;
+
+  strong {
+    color: $darker-gray;
+  }
+
+  sup {
+    margin-left: 0.05em;
+    margin-right: 0.1em;
+    font-size: 0.85em;
+  }
+}
+
+.pub__author {
+  white-space: nowrap;
+}
+
+.pub__aff {
+  color: $pub-muted;
+  font-size: 0.92em;
+
+  abbr {
+    border-bottom: 0;
+    text-decoration: none;
+    cursor: help;
+  }
+}
+
+.page__content p.pub__venue {
+  color: $pub-muted;
+
+  em {
+    color: $text-color;
+  }
+}
+
+.pub__tag {
+  display: inline-block;
+  padding: 0.1em 0.6em;
+  border-radius: 999px;
+  background: mix(#fff, $link-color, 85%);
+  color: $darker-gray;
+  font-size: $type-size-7;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.pub--soon .pub__thumb > * {
+  border-style: dashed;
+  border-color: $light-gray;
+}
+
+.pub--soon .pub__thumb-placeholder {
+  background: transparent;
+  border-style: dashed;
+  border-color: $light-gray;
+}
+
+.pub__status {
+  font-style: normal;
+}
+
+.page__content .pub__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin: 0.5em 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+    font-size: $type-size-7;
+  }
+
+  a {
+    display: inline-block;
+    padding: 0.15em 0.65em;
+    border: 1px solid $border-color;
+    border-radius: 999px;
+    color: $dark-gray;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+
+    &:hover,
+    &:focus {
+      border-color: $link-color;
+      color: $link-color-hover;
+      background-color: mix(#fff, $link-color, 92%);
+    }
+  }
+}
+
+.page__content p.pub-legend {
+  margin: -0.75em 0 2em;
+  font-size: $type-size-7;
+  color: $pub-muted;
+}

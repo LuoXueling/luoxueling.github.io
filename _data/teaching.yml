@@ -1,0 +1,14 @@
+# Teaching (all as Teaching Assistant), newest first. Rendered by _includes/row-list.html.
+#   detail: short muted text after the course name; date: right-aligned
+- title: Finite Element Analysis for Mechanical and Aerospace Design
+  detail: Cornell University
+  date: Fall 2026
+- title: Introduction to Mechanical Design
+  detail: Cornell University
+  date: Spring 2026
+- title: Mechanics of Materials
+  detail: SJTU · Outstanding TA award (Top 1%) in 2023
+  date: Spring 2023, 2024
+- title: Theoretical Mechanics
+  detail: SJTU
+  date: Fall 2022

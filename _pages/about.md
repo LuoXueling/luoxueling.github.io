@@ -2,92 +2,29 @@
 layout: single
 permalink: /
 title: "About me"
-toc: true
-toc_sticky: true
-author_profile: true
+author_profile: false
+profile_header: true
+hide_title: true
 redirect_from: 
   - /about/
   - /about.html
 ---
 
-🎓 I am a Ph.D. student at Cornell University since August, 2025, working with [Prof. Nikolaos Bouklas](https://blogs.cornell.edu/bouklaslab/group/). Previously, I received B.S. and M.S. from Shanghai Jiao Tong University (SJTU). 
+🎓 I am a Ph.D. student at Cornell University since August, 2025, working with Prof. Nikolaos Bouklas. Previously, I received B.S. and M.S. from Shanghai Jiao Tong University (SJTU), working with Prof. Lu-Wen Zhang.
 
-Hobby: Badminton🏸, video games🎮, photography📷.
-
-Talent: Eating half of a large watermelon🍉 in half an hour. 
-
-# Research Interest
-
-My research interests currently lie in **machine learning for mechanics**, **optimization**, and **GPU-accelerated computing**. I have rich experience in **fracture phase field methods**, **data-driven computational mechanics**, and **physics-informed machine learning**.
+My research interests currently lie in **agentic systems** for the **generation**, **GPU-accelerated simulation**, and **optimization** of **free-form real-world objects**. I have rich experience in **fracture phase field methods**, **data-driven computational mechanics**, and **physics-informed machine learning**.
 
 # Education
 
-* **Ph.D. student, Cornell University**, Mechanical Engineering, minor in CS and Robotics
-  * Aug. 2025 - Present
-  * Advisor: Prof. Nikolaos Bouklas
-* **M.S., Shanghai Jiao Tong University (SJTU)**, Computational Mechanics
-  * Sept. 2022 - Mar. 2025
-  * GPA: 3.82/4.0
-  * Thesis: Machine-Learning-Based Fatigue Life Prediction of Fiber-Reinforced Composite Materials
-  * Advisor: Prof. Lu-Wen Zhang
-* **B.S., Shanghai Jiao Tong University (SJTU)**, Engineering Mechanics
-  * Sept. 2018 - Jun. 2022
-  * GPA: 3.78/4.3 (88.8/100)
-  * Thesis: Data-Driven Phase Field Fracture Analysis
-  * Minor: AI+X (华东五校AI+X微辅修)
+{% include education.html %}
 
-# Research
+# Highlight
 
-## Peer-reviewed journal articles
+{% include spotlight.html %}
 
-<a name="pub-2026-3m-tape"></a>
-* **How do 3M Command strips work? A fracture mechanics approach**. *Soft Matter* (2026) 22 (40): 6764–6775. [[Publisher]](https://pubs.rsc.org/sm/article/22/40/6764/1365960/How-do-3M-CommandT-strips-work-A-fracture) [[arXiv:2607.11650](https://arxiv.org/abs/2607.11650)]
-  * by **Xue-Ling Luo***, Nikolaos Bouklas, and Chung-Yuen Hui*. 
-  * **Role**: Propose analytical fracture mechanics solutions of a multilayer stretch-release adhesive system and finite element analysis. Analyze an interesting alternating crack propagation pattern between two competing cracks. 
+# Publications
 
-<a name="pub-2024-piml"></a>
-* **Physics-informed ensemble learning for robustly extrapolating and revealing fatigue life of composites**. *Composites Science and Technology* (2025): 111302. [[Publisher]](https://www.sciencedirect.com/science/article/pii/S0266353825002702) [[ResearchGate]](https://www.researchgate.net/publication/395003907_Physics-informed_ensemble_learning_for_robustly_extrapolating_and_revealing_fatigue_life_of_composites)
-  * by **Xue-Ling Luo**, Cheng-Cheng Lyu, and Lu-Wen Zhang* . 
-  * **Role**: Proposed an ensemble learning framework facilitating both empirical formulations and machine learning models ([Source code and data](https://github.com/LuoXueling/ENSEMBLE/tree/publication)); proposed a Transformer-based model to consider the lay-up sequences of fiber-reinforced composites; constructed a benchmark platform of machine learning models for tabular prediction in Python ([TabularEnsemble](https://github.com/LuoXueling/tabular_ensemble)).
-
-<a name="pub-2022-data-driven"></a>
-* **Data-driven enhanced phase field models for highly accurate prediction of Mode I and Mode II fracture**. *Computer Methods in Applied Mechanics and Engineering 400* (2022): 115535. [[Publisher]](https://www.sciencedirect.com/science/article/pii/S004578252200531X) [[ResearchGate]](https://www.researchgate.net/publication/363156166_Data-driven_enhanced_phase_field_models_for_highly_accurate_prediction_of_Mode_I_and_Mode_II_fracture)
-  * by **Xue-Ling Luo**, Jia-Yu Ye, Pu-Song Ma, and Lu-Wen Zhang* . 
-  * **Role**: Proposed the data-driven algorithm for the fracture phase field method; implemented the proposed algorithm in MATLAB, based on a traditional 2D/3D finite element solver; validated the proposed algorithm for mode I and mode II fractures of linear elastic and neo-Hookean hyperelastic models.
-
-<a name="pub-2024-multiscale"></a>
-* **Asymptotic homogenization of phase‐field fracture model: An efficient multiscale finite element framework for anisotropic fracture**. *International Journal for Numerical Methods in Engineering* (2024): e7489. [[Publisher]](https://onlinelibrary.wiley.com/doi/abs/10.1002/nme.7489) [[ResearchGate]](https://www.researchgate.net/publication/379517633_Asymptotic_homogenization_of_phase-field_fracture_model_An_efficient_multiscale_finite_element_framework_for_anisotropic_fracture)
-  * by Pu‐Song Ma<sup>1</sup>, Xing‐Cheng Liu<sup>1</sup>, **Xue‐Ling Luo**, Shaofan Li, and Lu‐Wen Zhang* . 
-  * **Role**: Participated in the conceptualization, discussions, and revision of an asymptotic-expansion-based multiscale fracture phase field method.
-
-
-## Preprints submitted to journals
-
-* **MechFoundry: An agentic loop that poses and performs engineering analyses and optimization of real-world objects**. arXiv preprint, [[arXiv:2611.14571](https://arxiv.org/abs/2611.14571)]
-  * by **Xue-Ling Luo**, Marco Conte, Peter Yichen Chen, and Nikolaos Bouklas*. 
-  * **Role**: Build an agentic workflow that performs GPU-accelerated finite element analysis and optimization from a few words of the object's name. Computational backend implemented with NVIDIA Warp. Also implemented a web user interface.  
-
-* **Towards end-to-end optimization in multimaterial 3D printing**. arXiv preprint, [[arXiv:2607.13174](https://arxiv.org/abs/2607.13174)] (under revision for Engineering with Computers)
-  * by **Xue-Ling Luo**, Steven Yang, Jingye Tan, Robert F. Shepherd, Noy Cohen, and Nikolaos Bouklas*. 
-  * **Role**: Utilize sparsified machine learning constitutive laws for finite element analysis and optimization of topology and multimaterial distribution. 
-
-## On-going research
-
-* **Acceleration Schemes of Fracture-phase-field-based Fatigue Simulation**
-  * **Period**: Jul. 2024 - Present
-  * **Supervisor**: Prof. Emilio Martínez Pañeda (University of Oxford)
-  * **Role**: Conduct a comparative study on various acceleration methods for fracture phase field simulations of fatigue, implemented using deal.II.
-* **Mitigating fatigue crack growth with engineered bacteria**
-  * **Period**: May. 2026 - Present
-  * **Supervisors**: Prof. Meredith Silberstein, Prof. Nikolaos Bouklas, and Prof. Andrea Giometto (Cornell University)
-  * **Role**: Conduct computational (phase-field-based) analysis of stress corrosion cracking in ocean environment. 
-
-## Other
-
-* **Machine Learning & Deep Learning in Geology and Public Health**
-  * **Period**: Jul. 2021 – Jul. 2025 (as a research intern)
-  * **Supervisor**: Dr. Zhichao Li (Chinese Academy of Sciences)
-  * **Role**: Applied the Generative Adversarial Network in imputation of temporal and spatial dengue data in Brazil; evaluated the impacts of environmental factors on the dispersion of COVID-19 from humans to animals using machine learning; applied explainable machine learning in clinical disease diagnoses.
+{% include research.html %}
 
 <!-- # Open-source projects
 
@@ -97,42 +34,15 @@ I am truly a *programming guy* and sometimes even debug until 4 a.m. On [my GitH
 
 * Regarding machine learning, I have open-sourced a machine learning platform named TabularEnsemble [[GitHub link](https://github.com/LuoXueling/tabular_ensemble)].  -->
 
-# Honors & Awards
+# Presentations
 
-* **National Scholarship** (Top <1% nationwide, the highest honor for students in China) (*Dec. 2023*)
-* **Outstanding Teaching Assistant** (Top 1%) (*Sept. 2023*)
-* **Second Prize in the China Post-Graduate Mathematical Contest in Modeling** (Top 15%) (*Jan. 2023*)
-* **Excellent Undergraduate Graduation Design (Thesis) of Mechanics Major in National Universities** (2/20) (*Jul. 2022*)
-* **Regal Lloyds** (华高莱斯) **Scholarship** (2/20) (*Dec. 2021*)
-* **Changshi** (常石) **Scholarship** (3/20) (*Dec. 2020*)
-* **Second Prize in China Undergraduate Mathematical Contest in Modeling** (Top 3.6%) (*Nov. 2020*)
-* **Second Prize in Shanghai Jiao Tong University Structural Design Competition** (2/56) (*Nov. 2020*)
-* **Wu Yousheng** (吴有生) **Scholarship** (3/20) (*Nov. 2019*)
+{% include row-list.html items=site.data.conferences %}
+
+# Honors
+
+{% include row-list.html items=site.data.honors %}
 
 # Teaching
 
-* Teaching Assistant, Finite Element Analysis for Mechanical and Aerospace Design (Grad) *Aug. 2026 – Dec. 2026*, Cornell University
-* Teaching Assistant, Introduction to Mechanical Design (Sophomore) *Jan. 2026 – May. 2026*, Cornell University
-* Teaching Assistant, Mechanics of Materials (Sophomore) *Mar. 2024 – Jul. 2024*, Shanghai Jiao Tong University
-* Teaching Assistant, Mechanics of Materials (Sophomore) *Mar. 2023 – Jul. 2023*, Shanghai Jiao Tong University
-  * Won the Outstanding Teaching Assistant (Top 1%) prize for this work
-* Teaching Assistant, Theoretical Mechanics (Sophomore) *Sept. 2022 – Jan. 2023*, Shanghai Jiao Tong University
-
-# Conferences
-* AI-Empowered Simulations & CAE Applications (AESCAPE 2026), Dallas, USA (Oral: Connecting generative 3D shape synthesis, GPU-based differentiable FEA, and design optimization) *Sept. 2026*
-* China Computational Mechanics Conference, Dalian, China (Poster: Data-driven-based Fracture Phase Field Method)	*Aug. 2023*
-* National Symposium on Data-driven Computational Mechanics, Dalian, China	*Apr. 2023*
-
-# Skills
-
-* **Python**: Machine learning, PyTorch/TensorFlow-based deep learning, OpenMMLab-based computer vision, NVIDIA-Warp-based and FEniCS/FEniCSx-based finite element, and data analysis
-* **C++**: deal.II-based finite element, 2D/3D finite element implementation for beam structures, dynamics simulation of mechanical structures
-* **MATLAB**: 2D and 3D finite element implementation with implicit and explicit solvers for the fracture phase field method
-* **Mechanical Analysis Software**: COMSOL, ABAQUS and its secondary development with Python, Ansys and Ansys Fluent, and Adams
-* **Auxiliary Research Skills**: LaTeX, Unix, Git, Docker, Unity, Solidworks, Adobe Illustrator/Photoshop, and Visio
-
-# Languages & Tests
-
-* **Languages**: English and Chinese
-* **TOEFL**: 113 = Reading 30 + Listening 30 + Speaking 25 + Writing 28 (*Jul. 2024*)
-* **GRE**: 330 = Verbal 160 + Quant 170 (*May. 2024*)
+<p class="row-list-lead">As Teaching Assistant</p>
+{% include row-list.html items=site.data.teaching %}

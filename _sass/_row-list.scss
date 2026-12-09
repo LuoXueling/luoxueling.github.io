@@ -1,0 +1,59 @@
+/* ==========================================================================
+   ROW LIST (About page: Honors, Teaching, Conferences)
+   One line per item: name · muted detail ........ date (right)
+   Optional second line for a note (e.g. talk title).
+   ========================================================================== */
+
+$row-muted: mix(#000, $gray, 20%); // ~5.6:1 on white (WCAG AA)
+
+.page__content .row-list {
+  margin: 0.5em 0 1.5em;
+  padding: 0;
+  list-style: none;
+}
+
+.page__content .row-list__item {
+  margin: 0;
+  padding: 0.35em 0;
+  font-size: $type-size-6;
+  line-height: 1.5;
+}
+
+.row-list__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.row-list__text {
+  min-width: 0;
+}
+
+.row-list__title {
+  color: $darker-gray;
+  font-weight: 600;
+}
+
+.row-list__detail {
+  color: $row-muted;
+}
+
+.row-list__date {
+  flex: 0 0 auto;
+  color: $row-muted;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.page__content p.row-list__note {
+  margin: 0.1em 0 0;
+  font-size: 1em;
+  color: $text-color;
+}
+
+.page__content p.row-list-lead {
+  margin: 0 0 0.25em;
+  font-size: $type-size-6;
+  color: $row-muted;
+}

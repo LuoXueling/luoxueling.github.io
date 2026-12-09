@@ -1,0 +1,43 @@
+{% include base_path %}
+{% assign r = site.data.research %}
+
+<ol class="pub-list">
+  {% for p in r.publications %}
+  <li class="pub{% if p.coming_soon %} pub--soon{% endif %}" id="{{ p.id }}">
+    <div class="pub__thumb">
+      {% if p.thumbnail %}
+        <img src="{% if p.thumbnail contains '://' %}{{ p.thumbnail }}{% else %}{{ p.thumbnail | prepend: '/images/' | prepend: base_path }}{% endif %}" alt="" loading="lazy">
+      {% else %}
+        <div class="pub__thumb-placeholder" aria-hidden="true"></div>
+      {% endif %}
+    </div>
+    <div class="pub__body">
+      <h2 class="pub__title">{{ p.title }}</h2>
+      {% if p.authors.size > 0 %}
+      <p class="pub__authors">
+        {%- for a in p.authors -%}
+          <span class="pub__author">{% if a.me %}<strong>{{ a.name }}</strong>{% else %}{{ a.name }}{% endif %}{% if a.equal %}<sup title="Equal contribution">†</sup>{% endif %}{% if a.corr %}<sup title="Corresponding author">*</sup>{% endif %}{% if a.aff %} <span class="pub__aff">(<abbr title="{{ r.affiliations[a.aff] | default: a.aff }}">{{ a.aff }}</abbr>)</span>{% endif %}</span>{% unless forloop.last %}, {% endunless %}
+        {%- endfor -%}
+      </p>
+      {% endif %}
+      {% if p.coming_soon or p.venue or p.year or p.status %}
+      <p class="pub__venue">
+        {%- if p.coming_soon -%}
+          <span class="pub__tag">Coming soon</span>
+        {%- else -%}
+          {% if p.venue %}<em>{{ p.venue }}</em>{% if p.venue_details %} {{ p.venue_details }}{% endif %}{% endif %}{% if p.venue and p.year %}, {% endif %}{{ p.year }}
+          {%- if p.status %}<span class="pub__status">{% if p.venue or p.year %} · {% endif %}{{ p.status | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>{% endif %}
+        {%- endif -%}
+      </p>
+      {% endif %}
+      {% if p.links %}
+      <ul class="pub__links">
+        {% for l in p.links %}<li><a href="{% if l.url contains '://' %}{{ l.url }}{% else %}{{ base_path }}{{ l.url }}{% endif %}">{{ l.label }}<span class="visually-hidden">: {{ p.title }}</span></a></li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+
+<p class="pub-legend"><sup>*</sup> Corresponding author &nbsp;·&nbsp; <sup>†</sup> Equal contribution</p>

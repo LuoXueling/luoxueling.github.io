@@ -1,0 +1,111 @@
+/* ==========================================================================
+   EDUCATION TIMELINE (About page)
+   ========================================================================== */
+
+$edu-dot-size: 11px;
+$edu-rail-x: 5px; // centre of the dot / rail from the list's left edge
+$edu-muted: mix(#000, $gray, 20%); // ~5.6:1 on white (WCAG AA)
+
+.page__content .edu-timeline {
+  position: relative;
+  margin: 0.75em 0 1.75em;
+  padding: 0 0 0 1.75em;
+  list-style: none;
+
+}
+
+.page__content .edu-entry {
+  position: relative;
+  margin: 0 0 0.7em;
+  font-size: $type-size-5;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  // rail segment from this dot down to the next entry's dot
+  &:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 0.35em;
+    bottom: -0.7em - 0.35em;
+    left: calc(-1.75em + #{$edu-rail-x});
+    width: 1px;
+    background: $border-color;
+  }
+
+  // dot on the rail
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.35em;
+    left: calc(-1.75em + #{$edu-rail-x} - #{$edu-dot-size / 2} + 0.5px);
+    width: $edu-dot-size;
+    height: $edu-dot-size;
+    border-radius: 50%;
+    z-index: 1;
+    background: #fff;
+    border: 2px solid $light-gray;
+    box-sizing: border-box;
+  }
+
+  &--current::before {
+    background: $link-color;
+    border-color: $link-color;
+  }
+}
+
+.edu-entry__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15em 1em;
+}
+
+.page__content h2.edu-entry__degree {
+  margin: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+  font-weight: 600;
+  font-size: $type-size-6;
+  line-height: 1.5;
+  color: $darker-gray;
+}
+
+.edu-entry__dates {
+  flex: 0 0 auto;
+  font-size: $type-size-6;
+  color: $edu-muted;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.edu-entry__present {
+  color: $darker-gray;
+  font-weight: 600;
+}
+
+.edu-entry__school {
+  font-weight: normal;
+  color: $dark-gray;
+}
+
+.page__content p.edu-entry__details {
+  margin: 0.1em 0 0;
+  font-size: $type-size-6;
+  color: $text-color;
+  line-height: 1.5;
+}
+
+.edu-entry__detail {
+  &:not(:last-child)::after {
+    content: "·";
+    margin: 0 0.5em;
+    color: $edu-muted;
+  }
+}
+
+.edu-entry__label {
+  color: $edu-muted;
+}

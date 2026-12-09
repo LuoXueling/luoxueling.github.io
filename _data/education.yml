@@ -1,0 +1,41 @@
+# Education entries, newest first. Rendered by _includes/education.html.
+- degree: Ph.D.
+  field: Mechanical Engineering
+  school: Cornell University
+  location: Ithaca, NY, USA
+  start: Aug. 2025
+  start_iso: 2025-08
+  end: Present
+  details:
+    - label: Advisor
+      value: Prof. Nikolaos Bouklas
+    - label: Minor
+      value: Computer Science and Robotics
+
+- degree: M.S.
+  field: Computational Mechanics
+  school: Shanghai Jiao Tong University (SJTU)
+  location: Shanghai, China
+  start: Sept. 2022
+  start_iso: 2022-09
+  end: Mar. 2025
+  end_iso: 2025-03
+  details:
+    - label: Advisor
+      value: Prof. Lu-Wen Zhang
+    - label: GPA
+      value: 3.82 / 4.0
+
+- degree: B.S.
+  field: Engineering Mechanics
+  school: Shanghai Jiao Tong University (SJTU)
+  location: Shanghai, China
+  start: Sept. 2018
+  start_iso: 2018-09
+  end: Jun. 2022
+  end_iso: 2022-06
+  details:
+    - label: Advisor
+      value: Prof. Lu-Wen Zhang
+    - label: GPA
+      value: 3.78 / 4.3 (88.8 / 100)
