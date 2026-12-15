@@ -329,6 +329,7 @@
 <section id="comparison">
   <h2>Diffuse Nitsche compared with body-fitted finite elements</h2>
   <p class="sub">The diffuse Nitsche method solves on an adaptive octree of hexahedral cells that does not follow the surface, so its solution can differ from that of conventional finite elements on a mesh that does. We therefore solved each session again on three body-fitted meshes of linear tetrahedra built with TetGen, with the same Newton solver in NVIDIA Warp on the same machine. TetGen could not mesh three generated surfaces because they intersect themselves, which leaves 47 objects. Both solutions used double precision, a tight Newton tolerance and one averaged material per object. Linear tetrahedra are stiffer in bending than the trilinear hexahedra of the octree, so part of the difference comes from the element type, and neither solution is an exact reference.</p>
+  <p class="sub">[Updated on Dec. 15, 2026] The diagram shows a rerun of all 50 objects with the current MechFoundry solver. Compared with the run in the paper, both methods are faster. The body-fitted solves take roughly half as long, for example 4.00 s instead of 7.91 s for the matched-DOF mesh at level 8. The diffuse Nitsche solves are 6 to 9 times faster, 0.262 s at level 7 and 0.886 s at level 8 instead of 1.71 s and 7.60 s, because the nested cells of the octree let the solver use geometric multigrid, while the tetrahedral meshes still rely on algebraic multigrid. The diffuse Nitsche preparation also became 3 to 4 times faster, and the accuracy is essentially unchanged.</p>
   <div class="viz" id="viz">
     <div class="viz-legend"><span><i style="background:var(--l7)"></i>Octree level 7 (default)</span><span><i style="background:var(--l8)"></i>Octree level 8</span></div>
     <div class="viz-grid">
@@ -339,7 +340,7 @@
     </div>
     <div class="viz-tip" id="viz-tip"></div>
   </div>
-  <p class="cap">Bars are medians over the 47 objects that TetGen could mesh, or all 50 for the diffuse Nitsche times. The matched-DOF mesh has as many nodes as the octree, the matched-surface mesh uses the finest octree cell size throughout, and the graded mesh is fine at the surface and coarser inside. Some body-fitted solves at level 8 ran on the CPU, because their meshes did not fit in GPU memory or the GPU solve failed.</p>
+  <p class="cap">Bars are medians over the 47 objects that TetGen could mesh, or all 50 for the diffuse Nitsche times. At level 8, the diffuse Nitsche solve of one object converged only to a looser tolerance, so that object is left out of the level-8 accuracy and diffuse Nitsche solve medians. The matched-DOF mesh has as many nodes as the octree, the matched-surface mesh uses the finest octree cell size throughout, and the graded mesh is fine at the surface and coarser inside. At level 8, seven matched-surface meshes were too large for GPU memory: four were solved on the CPU and three with a reduced GPU solver.</p>
 </section>
 
 <section id="bibtex">
@@ -377,12 +378,12 @@
   lb.addEventListener('click', () => lb.classList.remove('open'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
 
-  // Medians (n = 46-50, see caption), from experiments/bodyfitted_vs_nitsche/summary/tables/tables.md
+  // All-object medians of the 2026-12-15 rerun (n in the caption), from implicit_optimize/experiments/bodyfitted_vs_nitsche/summary/tables/tables.md
   const VIZ = {
     l2:    { groups: ['Matched DOFs', 'Matched surface', 'Graded'], l7: [6.6, 4.6, 4.8], l8: [2.7, 3.0, 2.8], unit: '%' },
-    h1:    { groups: ['Matched DOFs', 'Matched surface', 'Graded'], l7: [19, 16, 17],    l8: [8.4, 8.4, 8.1], unit: '%' },
-    prep:  { groups: ['Diffuse Nitsche', 'Matched DOFs', 'Matched surface', 'Graded'], l7: [0.655, 7.31, 11.4, 8.26], l8: [2.18, 16.1, 43.5, 29.8], unit: 's', ours: 0 },
-    solve: { groups: ['Diffuse Nitsche', 'Matched DOFs', 'Matched surface', 'Graded'], l7: [1.71, 1.95, 1.83, 1.86],  l8: [7.60, 7.91, 21.2, 8.39], unit: 's', ours: 0 },
+    h1:    { groups: ['Matched DOFs', 'Matched surface', 'Graded'], l7: [19, 16, 17],    l8: [8.1, 8.5, 8.1], unit: '%' },
+    prep:  { groups: ['Diffuse Nitsche', 'Matched DOFs', 'Matched surface', 'Graded'], l7: [0.205, 6.87, 7.48, 7.85], l8: [0.539, 16.3, 34.5, 24.7], unit: 's', ours: 0 },
+    solve: { groups: ['Diffuse Nitsche', 'Matched DOFs', 'Matched surface', 'Graded'], l7: [0.262, 1.07, 1.09, 1.07],  l8: [0.886, 4.00, 10.4, 3.77], unit: 's', ours: 0 },
   };
   const NS = 'http://www.w3.org/2000/svg';
   const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
